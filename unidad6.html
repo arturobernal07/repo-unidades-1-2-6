@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad 6: Arquitectura y Componentes de Sistemas - UAEMex</title>
+    <style>
+        /* ESTILOS UAEMEX */
+        :root {
+            --uaem-verde: #004a2e; 
+            --uaem-oro: #b38e5d;   
+            --bg-light: #f4f7f6;
+            --white: #ffffff;
+            --text-main: #2c3e50;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            margin: 0;
+            padding: 20px;
+        }
+        .main-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 45px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-top: 10px solid var(--uaem-verde);
+        }
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--uaem-oro);
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+        }
+        h1 { font-size: 2.4em; color: var(--uaem-verde); margin-bottom: 10px; }
+        
+        /* Se mantiene scroll-margin para que el menú no tape el título al saltar */
+        h2 { 
+            background: var(--uaem-verde); 
+            color: white; 
+            padding: 12px 20px; 
+            border-radius: 5px;
+            margin-top: 45px;
+            scroll-margin-top: 30px; 
+        }
+        h3 { 
+            color: var(--uaem-verde); 
+            border-bottom: 2px solid #eee; 
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        .pipeline-flow {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        .stage {
+            flex: 1;
+            background: #fdfaf0;
+            border: 2px solid var(--uaem-oro);
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            min-width: 140px;
+        }
+        .stage span { display: block; font-weight: bold; color: var(--uaem-verde); }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            font-size: 0.95em;
+        }
+        th { background: var(--uaem-verde); color: white; padding: 15px; text-align: left; }
+        td { border: 1px solid #ddd; padding: 12px; vertical-align: top; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .grid-innovacion {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        .card {
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 4px solid var(--uaem-oro);
+            background: #fffaf5;
+        }
+        .card strong { color: var(--uaem-verde); font-size: 1.1em; display: block; margin-bottom: 8px; }
+        .footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #7f8c8d;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        code { background: #eee; padding: 2px 5px; border-radius: 3px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <header>
+        <h1>Unidad Temática 6</h1>
+        <p>Análisis Teórico Profundo de los Componentes de un Sistema de Cómputo</p>
+    </header>
+
+    <section>
+        <h2 id="tema6-1">6.1 Tarjeta Madre (Motherboard Architecture)</h2>
+        <p>La placa base representa la infraestructura física de interconexión masiva. No es un componente pasivo; gestiona la integridad de la señal (Signal Integrity) y la distribución de potencia mediante un PCB multicapa (hasta 12 capas en servidores) con planos de tierra aislados para reducir el ruido electromagnético.</p>
+        
+        <h3>El Subsistema de Control: BIOS y UEFI</h3>
+        <p>El firmware es la primera capa de abstracción. Mientras que el <strong>BIOS (Basic Input/Output System)</strong> operaba en modo real de 16 bits con interrupciones de hardware limitadas, la <strong>UEFI (Unified Extensible Firmware Interface)</strong> introduce una arquitectura modular.</p>
+        <div class="grid-innovacion">
+            <div class="card">
+                <strong>Secuencia POST (Power-On Self-Test)</strong>
+                Análisis exhaustivo de registros de CPU, checksum de la ROM de video, comprobación de refresco de DRAM y enumeración del bus PCIe. Si un voltaje está fuera de rango, el controlador PWM detiene el arranque.
+            </div>
+            <div class="card">
+                <strong>Gestión de Particiones y Seguridad</strong>
+                Soporte de tablas GPT (GUID Partition Table) para superar el límite de 2.2TB de MBR y Secure Boot para validación de certificados criptográficos en el cargador de arranque del SO.
+            </div>
+        </div>
+
+        <h3>Gestión Térmica y Eléctrica: VRM</h3>
+        <p>El <strong>VRM (Voltage Regulator Module)</strong> utiliza una topología de convertidor Buck multifase. Convierte los 12V de la fuente en el <code>Vcore</code> (voltaje de núcleo) del CPU (usualmente 1.1V - 1.45V). Más fases de poder equivalen a menor rizado (ripple) eléctrico y mayor estabilidad bajo carga (Overclocking).</p>
+<div style="text-align: center; margin: 40px 0;">
+        <a href="Tarea 02 Tarjeta Madre.pdf" target="_blank" 
+           style="background-color: var(--uaem-verde); color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold; border: 2px solid var(--uaem-oro); display: inline-block;">
+           📂 CLIC AQUÍ PARA VER MÁS
+        </a>
+    </div>
+
+    <p style="text-align: center; font-size: 0.8em; color: #888;">
+        Documento técnico: Estructura y Conectividad de la Placa Base.
+    </p>
+    </section>
+
+    <section>
+        <h2 id="tema6-2">6.2 Jerarquía de Memoria: Primaria y Secundaria</h2>
+        <p>La arquitectura Von Neumann depende de una jerarquía de memoria para mitigar el "Muro de la Memoria" (la brecha de velocidad entre CPU y almacenamiento).</p>
+
+        <h3>Flujo de Datos en el Pipeline</h3>
+        <div class="pipeline-flow">
+            <div class="stage"><span>Registros CPU</span>Latencia: < 1ns</div>
+            <div class="stage"><span>Caché L1/L2/L3</span>Latencia: 1-15ns</div>
+            <div class="stage"><span>RAM (DRAM)</span>Latencia: ~60-100ns</div>
+            <div class="stage"><span>SSD (NVMe)</span>Latencia: ~10-100µs</div>
+            <div class="stage"><span>HDD / Red</span>Latencia: >10ms</div>
+        </div>
+
+        <h3>Análisis de Dispositivos</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Categoría</th>
+                    <th>Tecnología Dominante</th>
+                    <th>Principios Físicos</th>
+                    <th>Variables Críticas</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Memoria Primaria</strong></td>
+                    <td>DRAM (DDR4/DDR5)</td>
+                    <td>Capacitores en matrices de transistores. Requiere refresco constante de carga.</td>
+                    <td>MT/s (Transferencias), Latencia CAS (CL), Ancho de banda del bus.</td>
+                </tr>
+                <tr>
+                    <td><strong>Memoria Secundaria</strong></td>
+                    <td>NAND Flash / Magnética</td>
+                    <td>Túnel de electrones en compuertas flotantes (SSD) o histéresis magnética (HDD).</td>
+                    <td>IOPS, Ciclos de escritura (TBW), MTBF (Vida media).</td>
+                </tr>
+            </tbody>
+        </table>
+<div style="text-align: center; margin: 40px 0;">
+        <a href="intro_jerarquia_memoria.pdf" target="_blank" 
+           style="background-color: var(--uaem-verde); color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold; border: 2px solid var(--uaem-oro); display: inline-block;">
+           📂 CLIC AQUÍ PARA VER MÁS
+        </a>
+    </div>
+
+    <p style="text-align: center; font-size: 0.8em; color: #888;">
+        Documento técnico: Pirámide de Memoria y Tiempos de Acceso.
+    </p>
+    </section>
+
+    <section>
+        <h2 id="tema6-3">6.3 Tecnologías de Memorias: ROM, RAM y Variantes</h2>
+        <p>La tecnología de fabricación determina la densidad de bits y la retención de datos.</p>
+        
+        <h3>Memorias No Volátiles (ROM y Evolución)</h3>
+        <ul>
+            <li><strong>MROM (Mask ROM):</strong> Hardwired de fábrica, costo bajo en producción masiva pero nula flexibilidad.</li>
+            <li><strong>EEPROM:</strong> Borrado a nivel de byte. Usada para configuraciones críticas y almacenamiento de firmas digitales en hardware.</li>
+            <li><strong>NVMe (Non-Volatile Memory Express):</strong> Protocolo diseñado para paralelismo masivo, permitiendo hasta 64K colas de comandos con 64K comandos cada una.</li>
+        </ul>
+
+        <h3>Diferenciación de Celdas NAND</h3>
+        <p>La densidad de un SSD impacta directamente en su longevidad:</p>
+        <ul>
+            <li><strong>SLC (Single Level Cell):</strong> 1 bit/celda. Máxima velocidad y durabilidad (100k ciclos).</li>
+            <li><strong>TLC/QLC:</strong> 3 a 4 bits/celda. Mayor capacidad, menor costo, pero degradación química más rápida por voltajes de umbral múltiples.</li>
+        </ul>
+<div style="text-align: center; margin: 40px 0;">
+        <a href="371942_13_254933_presenta.pptx" target="_blank" 
+           style="background-color: var(--uaem-verde); color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold; border: 2px solid var(--uaem-oro); display: inline-block; transition: 0.3s;">
+           📂 CLIC AQUÍ PARA VER MÁS
+        </a>
+    </div>
+
+    <p style="text-align: center; font-size: 0.8em; color: #888;">
+        Documento técnico: Tecnologías de Memoria (SRAM, DRAM, NVMe, HDD)[cite: 7, 8, 12].
+    </p>
+    </section>
+
+    <section>
+        <h2 id="tema6-4">6.4 Puertos de Entrada y Salida (Interfaces E/S)</h2>
+        <p>Los puertos son las terminaciones físicas de buses de comunicación que operan bajo protocolos de capa física y de enlace de datos específicos.</p>
+
+        <div class="grid-innovacion">
+            <div class="card">
+                <strong>CAN Bus (Controller Area Network)</strong>
+                Protocolo diferencial robusto (CAN High/Low). No requiere nodo maestro. Utilizado en entornos industriales y automotrices por su inmunidad al ruido electromagnético.
+            </div>
+            <div class="card">
+                <strong>I2C y SPI</strong>
+                Buses seriales síncronos. I2C usa 2 hilos (SDA/SCL) con direccionamiento de 7 bits. SPI usa 4 hilos (MISO/MOSI/SCK/CS) para transmisiones Full-Duplex de alta velocidad.
+            </div>
+            <div class="card">
+                <strong>USB 4.0 / Thunderbolt 4</strong>
+                Arquitectura de túneles basada en PCIe. Permite el manejo de ancho de banda dinámico para video, datos y energía (USB-PD de hasta 240W).
+            </div>
+        </div>
+<div style="text-align: center; margin: 40px 0;">
+        <a href="Microsoft Word - Practica5.docx.pdf" target="_blank" 
+           style="background-color: var(--uaem-verde); color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold; border: 2px solid var(--uaem-oro); display: inline-block;">
+           📂 CLIC AQUÍ PARA VER MÁS
+        </a>
+    </div>
+
+    <p style="text-align: center; font-size: 0.8em; color: #888;">
+        Documento: Práctica de Programación de Puertos E/S.
+    </p>
+    </section>
+
+    <section>
+        <h2 id="tema6-5">6.5 Periféricos: Sistemas de Video, Sonido e Impresión</h2>
+        <p>Los periféricos actúan como transductores entre la lógica binaria y el entorno físico analógico.</p>
+        
+        <h3>Sistemas de Video y Gráficos</h3>
+        <p>La <strong>GPU (Graphics Processing Unit)</strong> utiliza una arquitectura SIMT (Single Instruction, Multiple Threads). A diferencia del CPU, está optimizada para el cálculo de punto flotante en paralelo masivo.</p>
+        <ul>
+            <li><strong>Paneles IPS:</strong> Alineación horizontal de cristales para ángulos de 178°.</li>
+            <li><strong>Frecuencia de Actualización:</strong> Medida en Hz (144Hz, 240Hz), determina el tiempo de cuadro (Frame Time).</li>
+        </ul>
+
+        <h3>Sistemas de Audio e Impresión</h3>
+        <p>El procesamiento de sonido requiere un <strong>DAC (Digital to Analog Converter)</strong> de alta fidelidad con muestreos de 24 bits / 192 kHz. En impresión, la tecnología <strong>Láser</strong> utiliza electricidad estática (ionización del tambor) y calor (fuser) para fijar el polímero (tóner).</p>
+    </section>
+
+    <section>
+        <h2 id="tema6-6">6.6 Energía y Protección del Sistema</h2>
+        <p>La ingeniería de potencia es la base de la disponibilidad del sistema (High Availability).</p>
+
+        <h3>Protección Eléctrica Profesional</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Componente</th>
+                    <th>Función Técnica</th>
+                    <th>Protección Contra...</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Tierra Física</strong></td>
+                    <td>Derivación de baja impedancia a masa.</td>
+                    <td>ESD (Descargas Electrostáticas) y fugas de chasis.</td>
+                </tr>
+                <tr>
+                    <td><strong>UPS Online (Doble Conversión)</strong></td>
+                    <td>Rectificación AC-DC y reinversión DC-AC constante.</td>
+                    <td>Apagones, picos, ruido y distorsión armónica.</td>
+                </tr>
+                <tr>
+                    <td><strong>PFC Activo (Fuente de Poder)</strong></td>
+                    <td>Corrección del Factor de Potencia mediante circuitos electrónicos.</td>
+                    <td>Desperdicio de energía reactiva y sobrecalentamiento de cables.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Una <strong>UPS de Doble Conversión</strong> es la única que garantiza 0ms de tiempo de transferencia, aislando galvánicamente la carga crítica de la red eléctrica externa.</p>
+<div style="text-align: center; margin: 40px 0;">
+        <a href="Tarea 02  Presentación Sistemas de Energía.pdf" target="_blank" 
+           style="background-color: var(--uaem-verde); color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold; border: 2px solid var(--uaem-oro); display: inline-block;">
+           📂 CLIC AQUÍ PARA VER MÁS
+        </a>
+    </div>
+
+    <p style="text-align: center; font-size: 0.8em; color: #888;">
+        Documento: Sistemas de Energía y Protección Eléctrica.
+    </p>   
+    </section>
+
+
+</div>
+
+</body>
+</html>

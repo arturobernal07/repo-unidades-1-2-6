@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAEMex - Arquitectura de Computadoras</title>
+    <style>
+        :root {
+            --uaem-verde: #004a2e; 
+            --uaem-oro: #b38e5d;   
+            --bg-sutil: #e8ecea;
+        }
+
+        html, body {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-sutil);
+        }
+
+        .container {
+            width: 100vw; height: 100vh;
+            display: flex; flex-direction: column;
+            position: relative;
+            border-top: 12px solid var(--uaem-verde);
+            background: radial-gradient(circle, rgba(179,142,93,0.15) 0%, rgba(232,236,234,1) 75%);
+        }
+
+        .container::after {
+            content: "";
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 35px;
+            background-color: var(--uaem-verde);
+            border-top: 4px solid var(--uaem-oro);
+            z-index: 5;
+        }
+
+        .view { 
+            display: none; 
+            flex: 1; 
+            width: 100%;
+            z-index: 10;
+            animation: fadeIn 0.4s ease;
+            padding-bottom: 35px;
+        }
+        
+        .view.active { display: flex; align-items: center; justify-content: center; }
+
+        .window-box {
+            background: white;
+            width: 95%;
+            max-width: 480px; 
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+            border: 1px solid #ccc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        .logo-uaem { max-width: 180px; margin-bottom: 10px; }
+        
+        .equipo-box {
+            background: #f9f9f9;
+            border-left: 6px solid var(--uaem-verde);
+            padding: 15px;
+            text-align: left;
+            width: 100%;
+            margin: 10px 0;
+            font-size: 0.85em;
+        }
+
+        h1 { color: var(--uaem-verde); font-size: 1.5em; text-align: center; margin: 5px 0; }
+        h2 { color: var(--uaem-verde); margin-bottom: 15px; font-size: 1.3em; }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr; 
+            gap: 10px;
+            width: 100%;
+            margin: 15px 0;
+        }
+
+        button {
+            background: var(--uaem-verde);
+            color: white;
+            border: 2px solid var(--uaem-oro);
+            padding: 12px;
+            font-size: 0.95em;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover { background: var(--uaem-oro); color: var(--uaem-verde); }
+
+        .btn-back { background: #666; border: none; padding: 8px 20px; margin-top: 5px; color: white; cursor: pointer; border-radius: 5px; }
+
+        .visor-full { width: 100%; height: 100%; display: flex; flex-direction: column; }
+        .top-bar { background: var(--uaem-verde); padding: 8px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--uaem-oro); }
+        iframe { flex: 1; width: 100%; border: none; background: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <section id="inicio" class="view active">
+        <div class="window-box">
+            <img src="uaemexlogo.png" alt="Logo UAEMex" class="logo-uaem">
+            <h1>Arquitectura de Computadoras</h1>
+            <div class="equipo-box">
+                <p><strong>Equipo:</strong> 5 | <strong>Grupo:</strong> ICO 29</p>
+                <p><strong>Profesor:</strong> Dr. Everardo Efrén Granda G.</p>
+                <hr>
+                <strong>Integrantes:</strong>
+                <ul style="padding-left: 20px; margin: 5px 0;">
+                    <li>Luis Arturo Nicolás Bernal</li>
+                    <li>José Armando Olivares Morales</li>
+                    <li>Brian Yáñez Navarrete</li>
+                </ul>
+            </div>
+            <button onclick="navigate('menu-unidades')" style="width: 180px;">ENTRAR</button>
+        </div>
+    </section>
+
+    <section id="menu-unidades" class="view">
+        <div class="window-box">
+            <h2>Seleccionar Unidad</h2>
+            <div class="btn-group">
+                <button onclick="showTemas(1)">Unidad 1</button>
+                <button onclick="showTemas(2)">Unidad 2</button>
+                <button onclick="showTemas(6)">Unidad 6</button>
+            </div>
+            <button class="btn-back" onclick="navigate('inicio')">Regresar</button>
+        </div>
+    </section>
+
+    <section id="menu-temas" class="view">
+        <div class="window-box">
+            <h2 id="titulo-unidad">Temas</h2>
+            <div id="lista-temas" class="btn-group" style="max-height: 300px; overflow-y: auto;"></div>
+            <button class="btn-back" onclick="navigate('menu-unidades')">Atrás</button>
+        </div>
+    </section>
+
+    <section id="contenido-final" class="view" style="padding-bottom: 35px;">
+        <div class="visor-full">
+            <div class="top-bar">
+                <span id="titulo-tema-display" style="color: white; font-weight: bold;">Contenido</span>
+                <button class="btn-back" style="margin: 0;" onclick="navigate('menu-temas')">Cerrar</button>
+            </div>
+            <iframe id="visor-html" src=""></iframe>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    const data = {
+        1: { titulo: "Unidad 1", archivo: "unidad1.html", temas: [{n:"1.1 Introducción", id:"tema1-1"}, {n:"1.2 Estructura", id:"tema1-2"}, {n:"1.3 Tipos de PC", id:"tema1-3"}, {n:"1.4 Sistemas Numéricos", id:"tema1-4"}, {n:"1.5 Conversión", id:"tema1-5"}] },
+        2: { titulo: "Unidad 2", archivo: "unidad2.html", temas: [{n:"2.1 Operaciones", id:"tema2-1"}, {n:"2.3 Lenguajes HDL", id:"tema2-2"}, {n:"2.3 Complemento a 2", id:"tema2-3"}, {n:"2.4 Unidad ALU", id:"tema2-4"}, {n:"2.5 Punto Flotante", id:"tema2-5"}] },
+        6: { titulo: "Unidad 6", archivo: "unidad6.html", temas: [{n:"6.1 Tarjeta Madre", id:"tema6-1"}, {n:"6.2 Jerarquía", id:"tema6-2"}, {n:"6.3 Tecnologías", id:"tema6-3"}, {n:"6.4 Puertos E/S", id:"tema6-4"}, {n:"6.5 Periféricos", id:"tema6-5"}, {n:"6.6 Energía y Protección", id:"tema6-6"}] }
+    };
+
+    function navigate(id) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    function showTemas(u) {
+        const lista = document.getElementById('lista-temas');
+        document.getElementById('titulo-unidad').innerText = data[u].titulo;
+        lista.innerHTML = '';
+        data[u].temas.forEach((tema) => {
+            const btn = document.createElement('button');
+            btn.innerText = tema.n;
+            btn.onclick = () => {
+                const iframe = document.getElementById('visor-html');
+                // Cargamos el archivo completo
+                iframe.src = data[u].archivo;
+                
+                // Esperamos a que cargue el iframe para ocultar lo que NO queremos ver
+                iframe.onload = function() {
+                    const doc = iframe.contentDocument || iframe.contentWindow.document;
+                    const sections = doc.querySelectorAll('section');
+                    
+                    // Ocultamos todas las secciones
+                    sections.forEach(s => s.style.display = 'none');
+                    
+                    // Solo mostramos la sección que tiene el ID que buscamos
+                    const target = doc.getElementById(tema.id);
+                    if(target) {
+                        // Si el ID está en el H2, mostramos el padre (section)
+                        target.parentElement.style.display = 'block';
+                        // Hacemos scroll arriba por si acaso
+                        iframe.contentWindow.scrollTo(0,0);
+                    }
+                };
+
+                document.getElementById('titulo-tema-display').innerText = tema.n;
+                navigate('contenido-final');
+            };
+            lista.appendChild(btn);
+        });
+        navigate('menu-temas');
+    }
+</script>
+</body>
+</html>

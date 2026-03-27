@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad Temática 1: Fundamentos de Sistemas de Cómputo</title>
+    <style>
+        /* ESTILOS ACTUALIZADOS CON COLORES UAEMEX */
+        :root {
+            --verde-uaem: #004a2e;
+            --oro-uaem: #b38e5d;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: var(--verde-uaem);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 5px solid var(--oro-uaem);
+        }
+        section {
+            background: white;
+            padding: 35px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: var(--verde-uaem);
+            border-bottom: 2px solid var(--oro-uaem);
+            padding-bottom: 10px;
+            scroll-margin-top: 30px; 
+        }
+        h3 {
+            color: var(--oro-uaem);
+            margin-top: 25px;
+        }
+        .code-box {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 5px solid var(--oro-uaem);
+        }
+        .highlight {
+            color: var(--verde-uaem);
+            font-weight: bold;
+        }
+        p {
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+        ul li {
+            margin-bottom: 12px;
+        }
+        .implementation-note {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--verde-uaem);
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Unidad Temática 1: Fundamentos de Sistemas de Cómputo</h1>
+    <p>Análisis integral de la arquitectura, organización y representación de datos en la informática moderna.</p>
+</header>
+
+<section>
+    <h2 id="tema1-1">1.1 Introducción a la arquitectura de computadoras</h2>
+    <p>La arquitectura de computadoras es la disciplina que define la estructura conceptual y el comportamiento funcional de un sistema informático. A diferencia de la organización de computadoras, que se ocupa de cómo están conectados físicamente los componentes, la arquitectura se enfoca en los atributos que son visibles para un programador, como el conjunto de instrucciones, el número de bits utilizados para representar datos y los mecanismos de entrada y salida.</p>
+    
+    <p>El estudio de esta área busca el equilibrio óptimo entre el <span class="highlight">rendimiento</span>, el <span class="highlight">costo</span> y el <span class="highlight">consumo energético</span>. En la actualidad, la arquitectura no solo se limita a PCs, sino que abarca desde potentes servidores en la nube hasta los microchips que controlan electrodomésticos inteligentes.</p>
+</section>
+
+<section>
+    <h2 id="tema1-2">1.2 Estructura básica de una computadora (Modelo Von Neumann)</h2>
+    <p>Casi todas las computadoras actuales se basan en la arquitectura de Von Neumann, propuesta en 1945. Su innovación fundamental fue el concepto de "programa almacenado", donde las instrucciones que le dicen a la computadora qué hacer se guardan en la misma memoria que los datos que se procesan.</p>
+    
+    
+    <h3>Componentes Fundamentales:</h3>
+    <ul>
+        <li><span class="highlight">CPU (Unidad Central de Procesamiento):</span> Conocida como el cerebro del sistema. Ejecuta instrucciones mediante la Unidad Aritmético Lógica (ALU) para cálculos y la Unidad de Control (UC) para coordinar las operaciones.</li>
+        <li><span class="highlight">Memoria Principal (RAM):</span> Almacenamiento de acceso rápido y volátil. Retiene las instrucciones y datos mientras la computadora está encendida para que la CPU pueda acceder a ellos casi instantáneamente.</li>
+        <li><span class="highlight">Unidades de Entrada/Salida:</span> Permiten la interacción con el mundo exterior. Las unidades de entrada (teclado, sensores) capturan información, mientras que las de salida (monitores, actuadores) presentan los resultados.</li>
+        <li><span class="highlight">Buses del Sistema:</span> Son las "autopistas" de datos por las que circula la información. Se dividen en bus de datos (información real), bus de direcciones (dónde está la información) y bus de control (órdenes de lectura/escritura).</li>
+    </ul>
+<div style="max-width: 600px; margin: 30px auto; background: #f9f9f9; padding: 20px; border-radius: 10px; border: 2px solid var(--uaem-oro); box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center;">
+    <h3 style="color: var(--uaem-verde); margin-top: 0;">🎥 Video Complementario: Componentes del PC</h3>
+    <p style="font-size: 0.9em; color: #555; margin-bottom: 15px;">Breve explicación sobre la utilidad de la placa base, procesador, memoria RAM y almacenamiento.</p>
+    
+    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 5px;">
+        <iframe 
+            src="https://www.youtube.com/embed/-1clqsilLQ0" 
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+    
+    <p style="margin-top: 15px; font-style: italic; font-size: 0.85em;">
+        Fuente: Alberto Gálvez (YouTube)
+    </p>
+</div>
+</section>
+
+<section>
+    <h2 id="tema1-3">1.3 Tipos de computadoras y aplicaciones</h2>
+    <p>La diversidad tecnológica permite que las computadoras se adapten a necesidades específicas, desde cálculos masivos hasta tareas de control invisible en el hogar.</p>
+    
+    <ul>
+        <li><span class="highlight">Supercomputadoras:</span> Equipos que ocupan salas enteras y realizan billones de cálculos por segundo. Se implementan en predicciones meteorológicas, simulaciones nucleares y desarrollo de nuevos fármacos.</li>
+        <li><span class="highlight">Sistemas Embebidos:</span> Son computadoras diseñadas para una única tarea específica dentro de un dispositivo mayor. Un ejemplo común es el microcontrolador <strong>ESP32</strong>, utilizado para leer sensores de temperatura y enviar datos por WiFi en proyectos de Internet de las Cosas (IoT).</li>
+        <li><span class="highlight">Servidores y Mainframes:</span> Diseñados para procesar miles de transacciones bancarias o bases de datos de millones de usuarios simultáneamente, priorizando la confiabilidad y el tiempo de respuesta.</li>
+        <li><span class="highlight">Estaciones de Trabajo y PCs:</span> Equipos optimizados para la productividad individual, desde el diseño gráfico profesional hasta la navegación web diaria.</li>
+    </ul>
+</section>
+
+<section>
+    <h2 id="tema1-4">1.4 Sistemas numéricos en la computación</h2>
+    <p>Las computadoras no operan con letras o números decimales directamente; utilizan niveles de voltaje que nosotros interpretamos mediante diferentes sistemas numéricos para facilitar su estudio.</p>
+
+    <ul>
+        <li><span class="highlight">Binario (Base 2):</span> El lenguaje natural del hardware. Solo usa 0 y 1 para representar la ausencia o presencia de corriente eléctrica.</li>
+        <li><span class="highlight">Hexadecimal (Base 16):</span> Utiliza números del 0 al 9 y letras de la A a la F. Es fundamental para programadores, ya que permite resumir cadenas largas de binario; por ejemplo, una dirección de memoria en una PC se visualiza como "0xFF3A" en lugar de 16 ceros y unos.</li>
+        <li><span class="highlight">Octal (Base 8):</span> Agrupa bits en conjuntos de tres. Aunque es menos común hoy en día, sigue utilizándose en la configuración de permisos en sistemas operativos tipo Unix.</li>
+    </ul>
+<div style="max-width: 600px; margin: 30px auto; background: #fff; padding: 20px; border-radius: 12px; border: 2px solid var(--uaem-oro); box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align: center;">
+    <h3 style="color: var(--uaem-verde); margin-top: 0;">🔢 Sistemas Numéricos y Arquitectura</h3>
+    <p style="font-size: 0.9em; color: #444; margin-bottom: 15px;">Explicación detallada sobre la base de los sistemas binario, octal y hexadecimal en la computación.</p>
+    
+    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px;">
+        <iframe 
+            src="https://www.youtube.com/embed/txlnZmLZTCo" 
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" 
+            allowfullscreen>
+        </iframe>
+    </div>
+    
+    <div style="margin-top: 15px; text-align: left; font-size: 0.85em; color: #555; background: #f0f4f2; padding: 12px; border-radius: 6px; border-left: 4px solid var(--uaem-verde);">
+        <strong>Puntos clave del video:</strong>
+        <ul style="margin: 5px 0 0 15px; padding: 0;">
+            <li>Equivalencias entre bases numéricas [00:13:02]</li>
+            <li>Importancia del sistema hexadecimal en programación [00:14:11]</li>
+            <li>Código BCD (Decimal codificado en binario) [00:15:44]</li>
+            <li>Conversión por divisiones sucesivas [00:18:13]</li>
+        </ul>
+    </div>
+</div>
+</section>
+
+<section>
+    <h2 id="tema1-5">1.5 Conversión entre sistemas numéricos</h2>
+    <p>La conversión es el proceso matemático que permite traducir un valor de una base a otra para que sea comprensible tanto para el humano como para la máquina.</p>
+
+    <h3>Método de Valor Posicional (Binario a Decimal)</h3>
+    <p>Cada posición en un número binario tiene un "peso" que es una potencia de 2, comenzando desde 2⁰ a la derecha.</p>
+    <div class="code-box">
+        Número Binario: 10110<br>
+        (1 × 2⁴) + (0 × 2³) + (1 × 2²) + (1 × 2¹) + (0 × 2⁰)<br>
+        16 + 0 + 4 + 2 + 0 = 22 (Decimal)
+    </div>
+
+    <h3>Método de Divisiones Sucesivas (Decimal a Binario)</h3>
+    <p>Se divide el número decimal entre 2 repetidamente. Los residuos obtenidos (leídos del último al primero) forman el equivalente binario.</p>
+    <div class="code-box">
+        Ejemplo: Convertir 13 a Binario<br>
+        13 ÷ 2 = 6, residuo 1 (Menos significativo)<br>
+        6 ÷ 2 = 3, residuo 0<br>
+        3 ÷ 2 = 1, residuo 1<br>
+        1 ÷ 2 = 0, residuo 1 (Más significativo)<br>
+        Resultado: 1101
+    </div>
+
+    <div class="implementation-note">
+        <strong>Ejemplo de implementación:</strong> En la programación de microcontroladores (como el ESP32), es común recibir datos en binario de un sensor, convertirlos a decimal para mostrarlos en una pantalla y usar hexadecimal para definir en qué parte exacta de la memoria se guardará el historial de lecturas.
+    </div>
+<div style="max-width: 600px; margin: 30px auto; background: #fff; padding: 20px; border-radius: 12px; border: 2px solid var(--uaem-oro); box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align: center;">
+    <h3 style="color: var(--uaem-verde); margin-top: 0;">🔄 Métodos de Conversión entre Sistemas</h3>
+    <p style="font-size: 0.9em; color: #444; margin-bottom: 15px;">Guía práctica para convertir números decimales a binarios, octales y hexadecimales mediante divisiones sucesivas y multiplicaciones por la base.</p>
+    
+    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px;">
+        <iframe 
+            src="https://www.youtube.com/embed/l6uSJdm-uus" 
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" 
+            allowfullscreen>
+        </iframe>
+    </div>
+    
+    <div style="margin-top: 15px; text-align: left; font-size: 0.85em; color: #555; background: #f9f9f9; padding: 12px; border-radius: 6px; border-right: 4px solid var(--uaem-oro);">
+        <strong>Guía de navegación del video:</strong>
+        <ul style="margin: 5px 0 0 15px; padding: 0;">
+            <li>Uso de subíndices para diferenciar sistemas [00:01:01]</li>
+            <li>Conversión Decimal a Binario (Divisiones para 2) [00:02:40]</li>
+            <li>Conversión Binario a Decimal (Multiplicación por base 2) [00:03:45]</li>
+            <li>Conversión Decimal a Octal (Divisiones para 8) [00:04:44]</li>
+            <li>Conversión Decimal a Hexadecimal (Divisiones para 16) [00:06:18]</li>
+        </ul>
+    </div>
+</div>
+</section>
+
+</body>
+</html>

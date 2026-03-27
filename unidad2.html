@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad 2: Aritmética para Computadoras</title>
+    <style>
+        /* ESTILOS ACTUALIZADOS CON COLORES UAEMEX - SIN ELIMINAR ESTRUCTURA */
+        :root {
+            --primary: #004a2e; /* Verde UAEMex */
+            --secondary: #b38e5d; /* Oro UAEMex */
+            --accent: #004a2e;
+            --bg: #f8f9fa;
+            --text: #333;
+            --white: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 10px solid var(--primary); /* Franja Verde superior */
+        }
+        header {
+            border-bottom: 4px solid var(--secondary); /* Línea Oro */
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        h1 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 2.5em;
+        }
+        h2 {
+            color: var(--primary);
+            border-left: 5px solid var(--secondary);
+            padding-left: 15px;
+            margin-top: 40px;
+            /* Margen para que el scroll del menú no tape el título */
+            scroll-margin-top: 30px; 
+        }
+        h3 {
+            color: var(--primary);
+            margin-top: 25px;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: var(--white);
+            font-size: 0.95em;
+        }
+        th {
+            background-color: var(--primary);
+            color: var(--white);
+            font-weight: bold;
+            padding: 15px;
+            text-align: center;
+        }
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .highlight {
+            font-weight: bold;
+            color: var(--primary);
+        }
+        .process-box {
+            background-color: #fdf2e9;
+            border: 1px solid var(--secondary);
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 15px 0;
+        }
+        .step {
+            font-weight: bold;
+            color: #d35400;
+        }
+        .flag {
+            display: inline-block;
+            background: #eee;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.85em;
+            margin-right: 5px;
+            border: 1px solid #ccc;
+        }
+        .footer-note {
+            font-size: 0.85em;
+            color: #7f8c8d;
+            margin-top: 50px;
+            text-align: center;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Unidad 2: Aritmética para Computadoras</h1>
+        <p>Estudio profundo de operaciones lógicas, hardware de procesamiento y representación numérica avanzada.</p>
+    </header>
+
+    <section>
+        <h2 id="tema2-1">2.1 y 2.2 Fundamentos Lógicos y Física de Componentes</h2>
+        <p>El procesamiento de datos es el resultado de la manipulación de señales eléctricas. En la electrónica digital, los valores "0" y "1" representan rangos de voltaje específicos. Un diseño robusto debe poseer un <span class="highlight">margen de ruido</span> amplio; esto garantiza que pequeñas interferencias eléctricas no alteren accidentalmente la interpretación de los datos, evitando errores en los cálculos.</p>
+        
+        <p>La tecnología predominante en la actualidad es la <strong>CMOS (Semiconductor Complementario)</strong>. Su principal característica es la eficiencia energética, ya que los circuitos casi no consumen energía mientras los datos no cambian de estado. El consumo significativo ocurre durante la conmutación de bits, lo que explica por qué un procesador genera más calor conforme aumenta su frecuencia de trabajo.</p>
+
+        <h3>Tabla de Verdad Universal y Funcionalidad</h3>
+        <p>Las compuertas <strong>NAND</strong> y <strong>NOR</strong> se denominan universales porque cualquier función lógica compleja puede construirse exclusivamente a partir de ellas, optimizando el área de silicio y los costos de fabricación.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>A</th>
+                    <th>B</th>
+                    <th>AND</th>
+                    <th>OR</th>
+                    <th>XOR</th>
+                    <th>NAND</th>
+                    <th>NOR</th>
+                    <th>XNOR</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+                <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+                <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+                <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+            </tbody>
+        </table>
+<div style="max-width: 650px; margin: 30px auto; background: #fff; padding: 25px; border-radius: 12px; border: 2px solid var(--uaem-oro); box-shadow: 0 10px 25px rgba(0,0,0,0.15); text-align: center;">
+    <h3 style="color: var(--uaem-verde); margin-top: 0;">🧠 Equivalencias Lógicas y Tablas de Verdad</h3>
+    <p style="font-size: 0.95em; color: #333; margin-bottom: 20px;">Aprende a verificar si dos proposiciones complejas son equivalentes mediante la comparación de sus columnas en una tabla de verdad.</p>
+    
+    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; border: 1px solid #ddd;">
+        <iframe 
+            src="https://www.youtube.com/embed/JXLmpUK1eVU" 
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" 
+            allowfullscreen>
+        </iframe>
+    </div>
+    
+    <div style="margin-top: 20px; text-align: left; font-size: 0.9em; color: #444; background: #fdfaf0; padding: 15px; border-radius: 8px; border-left: 5px solid var(--uaem-oro);">
+        <strong>Conceptos clave explicados:</strong>
+        <ul style="margin: 8px 0 0 18px; padding: 0;">
+            <li>Jerarquía de conectivas lógicas y uso de paréntesis [00:05:32]</li>
+            <li>Construcción de tablas con 3 proposiciones (8 filas) [00:12:36]</li>
+            <li>Definición de Proposiciones Equivalentes [00:21:54]</li>
+            <li>Demostración de las Leyes de De Morgan [00:31:18]</li>
+            <li>Leyes Conmutativas y Asociativas [00:36:55]</li>
+        </ul>
+    </div>
+</div>
+    </section>
+
+    <section>
+        <h2 id="tema2-2">2.3 Lenguajes de Descripción de Hardware (HDL)</h2>
+        <p>A diferencia de la programación secuencial tradicional, lenguajes como <strong>VHDL</strong> y <strong>Verilog</strong> se emplean para modelar la arquitectura física de los circuitos. No dan órdenes a un procesador existente, sino que definen cómo se deben conectar los transistores para crear uno nuevo.</p>
+        <p>En el hardware descrito por HDL, todas las operaciones ocurren de forma <strong>concurrente</strong> (simultánea), simulando el comportamiento real de los electrones. Tras verificar el diseño, el código se somete a un proceso de <strong>síntesis</strong>, donde se traduce en una "Netlist" o mapa de conexiones físicas para su fabricación.</p>
+<p style="text-align: center;">
+        <a href="tema2_ldh.pdf" target="_blank" style="color: var(--uaem-verde); font-weight: bold;">
+            [icon] Clic aquí para abrir el PDF en pantalla completa
+        </a>
+    </p>
+    </section>
+
+    <section>
+        <h2 id="tema2-3">2.3 (bis) Representación de Números: Complemento a 2 y Aceleración</h2>
+        <p>Para maximizar la eficiencia, la CPU emplea métodos matemáticos que simplifican el hardware necesario. Un ejemplo crítico es el <span class="highlight">Sumador de Acarreo Anticipado (Carry Look-Ahead)</span>, que utiliza lógica predictiva para calcular los acarreos de forma inmediata, eliminando el tiempo de espera de los sumadores tradicionales.</p>
+        
+        <p>Para la resta, el sistema utiliza el <strong>Complemento a 2</strong>, lo que permite que el mismo circuito de suma realice ambas tareas operando con números negativos procesados.</p>
+        
+        <div class="process-box">
+            <span class="step">Procedimiento Técnico:</span><br>
+            1. Invertir todos los bits del sustraendo (operación NOT).<br>
+            2. Sumar 1 al resultado obtenido.<br>
+            3. Realizar una suma binaria convencional entre los operandos.
+        </div>
+    </section>
+
+    <section>
+        <h2 id="tema2-4">2.4 Unidad Aritmética Lógica (ALU)</h2>
+        <p>La ALU es el núcleo operativo que procesa datos basándose en instrucciones de control. Su diseño jerárquico incluye multiplexores para seleccionar operandos y un <strong>Barrel Shifter</strong>, circuito capaz de desplazar o rotar bits en un solo ciclo de reloj.</p>
+        
+        <h3>Banderas de Estado (Flags):</h3>
+        <p>Tras cada operación, la ALU actualiza indicadores de estado esenciales para el flujo del programa:</p>
+        <div>
+            <span class="flag">Z</span> <strong>Zero:</strong> Se activa si todos los bits del resultado son cero.<br>
+            <span class="flag">C</span> <strong>Carry:</strong> Indica un acarreo excedente en el bit de mayor peso.<br>
+            <span class="flag">V</span> <strong>Overflow:</strong> Error cuando el resultado excede el rango de bits y corrompe el signo.<br>
+            <span class="flag">N</span> <strong>Negative:</strong> Se activa si el bit más significativo (MSB) es 1.
+        </div>
+    </section>
+
+    <section>
+        <h2 id="tema2-5">2.5 Punto Fijo vs. Punto Flotante</h2>
+        <p>La representación de números reales requiere un balance entre la precisión matemática y los recursos de hardware disponibles, siguiendo generalmente el estándar <strong>IEEE 754</strong>.</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Atributo</th>
+                    <th>Punto Fijo</th>
+                    <th>Punto Flotante (IEEE 754)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Rango Dinámico</strong></td>
+                    <td>Limitado y constante; el separador decimal es estático.</td>
+                    <td>Extremadamente amplio; utiliza notación científica.</td>
+                </tr>
+                <tr>
+                    <td><strong>Precisión</strong></td>
+                    <td>Absoluta dentro de su rango; sin errores de redondeo.</td>
+                    <td>Relativa; introduce errores mínimos por aproximación binaria.</td>
+                </tr>
+                <tr>
+                    <td><strong>Costo Hardware</strong></td>
+                    <td>Mínimo; ideal para microcontroladores sencillos.</td>
+                    <td>Alto; requiere una FPU (Unidad de Punto Flotante) dedicada.</td>
+                </tr>
+                <tr>
+                    <td><strong>Aplicaciones</strong></td>
+                    <td>Sensores, procesamiento de audio, sistemas de tiempo real.</td>
+                    <td>Gráficos 3D, simulaciones científicas, cálculos astronómicos.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+
+</div>
+
+</body>
+</html>
